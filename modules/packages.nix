@@ -149,7 +149,7 @@
     rclone
 
     # 桌面工具
-    vscode
+    pkgs-unstable.vscode
     wl-clipboard
     cliphist
     xwayland-satellite
