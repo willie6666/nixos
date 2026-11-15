@@ -42,12 +42,7 @@ in
       wireshark
       tcpdump
 
-      (pkgs-unstable.rustdesk-flutter.overrideAttrs (old: {
-        buildInputs = (old.buildInputs or []) ++ [
-          pkgs-unstable.libsodium
-          pkgs-unstable.libgit2
-        ];
-      }))
+      pkgs-unstable.rustdesk-flutter
 
       pkgs-unstable.jetbrains.idea
       prismlauncher
@@ -58,7 +53,7 @@ in
       proton-vpn
       solaar
 
-      pkgs-unstable.android-studio
+      # pkgs-unstable.android-studio
 
       inputs.antigravity-nix.packages.${system}.google-antigravity-cli
 
@@ -75,9 +70,7 @@ in
       handbrake
       vinegar
 
-      (pkgs-unstable.rojo.overrideAttrs (old: {
-        buildInputs = (old.buildInputs or []) ++ [ zstd ];
-      }))
+      pkgs-unstable.rojo
       pkgs-unstable.luau-lsp
       pkgs-unstable.stylua
       pkgs-unstable.selene
@@ -101,11 +94,7 @@ in
       incus
 
       pkgs-unstable.code-cursor
-      (pkgs-unstable.lan-mouse.overrideAttrs (old: {
-        buildInputs = (old.buildInputs or []) ++ [
-          libgit2
-        ];
-      }))
+      pkgs-unstable.lan-mouse
 
       pkgs-unstable.heroic
 
@@ -117,14 +106,7 @@ in
 
       moonlight-qt
 
-      (pkgs-unstable.codex.overrideAttrs (old: {
-        buildInputs = (old.buildInputs or []) ++ [
-          pkgs-unstable.aws-lc
-          pkgs-unstable.zstd
-          pkgs-unstable.oniguruma
-          pkgs-unstable.sqlite
-        ];
-      }))
+      pkgs-unstable.codex
     ];
   };
 

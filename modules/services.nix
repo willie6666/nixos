@@ -19,6 +19,8 @@
   # MIME support
   xdg.mime.enable = true;
 
+  services.pcscd.enable = true;
+
   hardware.logitech.wireless.enable = true;
 
   services.gnome.gnome-keyring.enable = true;
@@ -54,4 +56,8 @@
     KERNEL=="uinput", MODE="0660", GROUP="input", SYMLINK+="uinput"
     KERNEL=="uhid", SUBSYSTEM=="misc", MODE="0660", GROUP="uinput"
   '';
+  
+  services.udev.packages = [
+    pkgs.libfido2
+  ];
 }
