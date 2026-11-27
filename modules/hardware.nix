@@ -71,4 +71,6 @@ in
     alsa.support32Bit = true;
     pulse.enable     = true;
   };
+
+  boot.kernel.sysctl."vm.max_map_count" = 8388608;
 }

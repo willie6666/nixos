@@ -107,6 +107,8 @@ in
       moonlight-qt
 
       pkgs-unstable.codex
+
+      inputs.llm-agents.packages.${system}.opencode-desktop
     ];
   };
 
