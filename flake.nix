@@ -63,7 +63,7 @@
         };
 
         modules = [
-          ./configuration.nix
+          ./hosts/nixos
 
           inputs.nix-index-database.nixosModules.default
           inputs.noctalia-greeter.nixosModules.default
@@ -85,7 +85,7 @@
                 inputs.catppuccin.homeModules.catppuccin
               ];
 
-              users.willie = import ./home.nix;
+              users.willie = import ./home;
             };
           }
         ];
