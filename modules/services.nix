@@ -1,38 +1,31 @@
-{ config, lib, pkgs, pkgs-unstable, ... }:
+{ pkgs, ... }:
 
 {
-  # Networking
-  networking.hostName = "nixos";
-  networking.networkmanager.enable = true;
-
-  # Power Management
+  # ── 電源 ──
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
 
-  # Disk & File Systems
+  # ── 磁碟與檔案系統 ──
   services.udisks2.enable = true;
   services.gvfs.enable = true;
 
-  # Printing
+  # ── 周邊裝置 ──
+  hardware.bluetooth.enable = true;
+  hardware.logitech.wireless.enable = true;
   services.printing.enable = true;
-  
-  # MIME support
-  xdg.mime.enable = true;
-
   services.pcscd.enable = true;
 
-  hardware.logitech.wireless.enable = true;
+  hardware.uinput.enable = true;
+  programs.ydotool.enable = true;
 
-  services.gnome.gnome-keyring.enable = true;
-  services.cloudflare-warp = {
-    enable = true;
-    package = pkgs-unstable.cloudflare-warp;
-  };
+  services.udev.extraRules = ''
+    KERNEL=="uinput", MODE="0660", GROUP="input", SYMLINK+="uinput"
+    KERNEL=="uhid", SUBSYSTEM=="misc", MODE="0660", GROUP="uinput"
+  '';
 
-  systemd.services.cloudflare-warp.serviceConfig.BindReadOnlyPaths = [
-    "${lib.getExe pkgs.nftables}:/usr/sbin/nft"
-  ];
+  services.udev.packages = [ pkgs.libfido2 ];
 
+  # ── 遠端桌面（Sunshine）──
   services.sunshine = {
     enable = true;
     autoStart = true;
@@ -43,21 +36,4 @@
   systemd.user.services.sunshine.environment = {
     LIBVA_DRIVER_NAME = "iHD";
   };
-
-  services.avahi = {
-    enable = true;
-    publish = {
-      enable = true;
-      userServices = true;
-    };
-  };
-
-  services.udev.extraRules = ''
-    KERNEL=="uinput", MODE="0660", GROUP="input", SYMLINK+="uinput"
-    KERNEL=="uhid", SUBSYSTEM=="misc", MODE="0660", GROUP="uinput"
-  '';
-  
-  services.udev.packages = [
-    pkgs.libfido2
-  ];
 }

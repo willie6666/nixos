@@ -16,30 +16,12 @@
 只將新 `iwlmvm.ko` 安裝至模組樹的 `updates/`，由 depmod 優先選用。
 不覆寫 `/nix/store`，不使用上游針對其他發行版的 install.sh 或 DKMS。
 
-## 安裝到本機的 /etc/nixos
+## 啟用方式
 
-先複製整個目錄，包含補丁與 package.nix：
-
-```sh
-cp -r /home/willie/.local/share/noctalia/plugins/wifi-hotspot/nix/iwlmvm-lar-disable /etc/nixos/modules/
-```
-
-在 `/etc/nixos/configuration.nix` 現有 `imports` 清單中加入：
-
-```nix
-./modules/iwlmvm-lar-disable
-```
-
-並在最外層設定區加入：
-
-```nix
-hardware.intelWifiLarDisable.enable = true;
-```
-
-本機 `/etc/nixos` 是 Git repository，flake 需要新檔案先納入 Git 索引，無需先 commit：
+`hosts/nixos/default.nix` 匯入此目錄，`hosts/nixos/wifi.nix` 設定
+`hardware.intelWifiLarDisable.enable = true;`。
 
 ```sh
-git -C /etc/nixos add modules/iwlmvm-lar-disable
 sudo nixos-rebuild boot --flake /etc/nixos#nixos
 ```
 

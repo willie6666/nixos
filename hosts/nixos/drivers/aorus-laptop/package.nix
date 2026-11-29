@@ -13,7 +13,6 @@ stdenv.mkDerivation rec {
     repo = "gigabyte-laptop-wmi";
     rev = version;
 
-    # 第一次 rebuild 會失敗並告訴你正確 hash
     hash = "sha256-+ZRyrI3PJRIEFEcOrKh9Zuhg07o/YMkycspOBPDAaeU=";
   };
 
