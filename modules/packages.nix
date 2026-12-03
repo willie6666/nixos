@@ -56,5 +56,9 @@
     ffmpeg-full
     crosspipe
     tesseract
+
+    zip
+    unzip
+    p7zip
   ];
 }
