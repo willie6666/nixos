@@ -18,6 +18,8 @@
   hardware.uinput.enable = true;
   programs.ydotool.enable = true;
 
+  services.tailscale.enable = true;
+
   services.udev.extraRules = ''
     KERNEL=="uinput", MODE="0660", GROUP="input", SYMLINK+="uinput"
     KERNEL=="uhid", SUBSYSTEM=="misc", MODE="0660", GROUP="uinput"
