@@ -31,7 +31,17 @@ in
     pkgs-unstable.ctx7
 
     # ── 開發 ──
-    pkgs-unstable.jetbrains.idea
+    # IDEA 2026.3 用 Java FFM 載入 libsecret，只看 LD_LIBRARY_PATH（nixpkgs 只設了 jna.library.path），
+    # 不包一層的話 Passwords 無法用 native Keychain（gnome-keyring）
+    (pkgs.symlinkJoin {
+      name = "intellij-idea-with-libsecret";
+      paths = [ pkgs-unstable.jetbrains.idea ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/intellij-idea \
+          --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath [ pkgs-unstable.libsecret ]}
+      '';
+    })
     pkgs-unstable.code-cursor
     dbeaver-bin
     nodejs_26

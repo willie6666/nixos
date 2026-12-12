@@ -10,4 +10,6 @@
     extraGroups = [ "networkmanager" "wheel" "docker" "libvirtd" "ydotool" "wireshark" "uinput" "video" "render" "dialout" ];
     shell = pkgs.fish;
   };
+
+  users.groups.plugdev = { };
 }

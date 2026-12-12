@@ -25,7 +25,7 @@
     KERNEL=="uhid", SUBSYSTEM=="misc", MODE="0660", GROUP="uinput"
   '';
 
-  services.udev.packages = [ pkgs.libfido2 ];
+  services.udev.packages = [ pkgs.libfido2 pkgs.openocd ];
 
   # ── 遠端桌面（Sunshine）──
   services.sunshine = {
