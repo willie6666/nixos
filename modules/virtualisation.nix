@@ -1,9 +1,14 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   virtualisation.libvirtd = {
     enable = true;
     qemu.vhostUserPackages = with pkgs; [ virtiofsd ];
+  };
+  # Only use libvirt's QEMU driver; do not pull in an unused Cloud Hypervisor.
+  systemd.services.virtchd = {
+    enable = false;
+    path = lib.mkForce [ ];
   };
   programs.virt-manager.enable = true;
 

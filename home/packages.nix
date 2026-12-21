@@ -35,7 +35,7 @@ in
     # 不包一層的話 Passwords 無法用 native Keychain（gnome-keyring）
     (pkgs.symlinkJoin {
       name = "intellij-idea-with-libsecret";
-      paths = [ pkgs-unstable.jetbrains.idea ];
+      paths = [ pkgs-unstable.intellij-idea ];
       nativeBuildInputs = [ pkgs.makeWrapper ];
       postBuild = ''
         wrapProgram $out/bin/intellij-idea \
