@@ -1,7 +1,8 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   imports = [
+    inputs.nixcord.homeModules.nixcord
     ./packages.nix
     ./noctalia.nix
     ./theme.nix

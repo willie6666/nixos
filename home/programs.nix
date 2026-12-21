@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  options,
+  pkgs,
+  pkgs-unstable,
+  ...
+}:
 
 {
   # ── OBS Studio ──
@@ -43,6 +48,26 @@
     enable = true;
     enableBashIntegration = true;
     nix-direnv.enable = true;
+  };
+
+  # ── Discord Phoenix + Sunbird ──
+  programs.nixcord = {
+    enable = true;
+    discord.enable = false;
+    discord.phoenix = {
+      enable = true;
+      sunbird = {
+        enable = true;
+      #   # Sunbird 的 Wasmtime 需要 Rust 1.97 以上，只替換編譯工具鏈。
+        package = options.programs.nixcord.discord.phoenix.sunbird.package.default.override {
+          rustPlatform = pkgs.makeRustPlatform { inherit (pkgs-unstable) cargo rustc; };
+        };
+      #   config.plugins = {
+      #     call-timer.enable = true;
+      #     ctrl-enter-send.enable = true;
+      #   };
+      };
+    };
   };
 
   # ── Steam Desktop Entry ──

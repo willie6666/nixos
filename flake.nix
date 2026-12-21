@@ -34,6 +34,8 @@
     };
 
     llm-agents.url = "github:numtide/llm-agents.nix";
+
+    nixcord.url = "github:4evy/nixcord";
   };
 
   outputs =
