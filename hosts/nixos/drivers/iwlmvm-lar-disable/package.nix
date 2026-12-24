@@ -28,7 +28,13 @@ stdenv.mkDerivation {
     modinfo -p "$module" | grep '^lar_disable:'
     test "$(modinfo -F vermagic "$module" | cut -d ' ' -f 1)" = '${kernel.modDirVersion}'
     # depmod's updates/ directory takes precedence over the stock kernel/ copy.
-    install -Dm644 "$module" "$out/lib/modules/${kernel.modDirVersion}/updates/iwlmvm.ko"
+    # modules_install also writes the .ko.cer file NixOS 26.11 requires. It
+    # installs the whole iwlwifi family, so stage it and keep only iwlmvm.
+    make $makeFlags M="$PWD/drivers/net/wireless/intel/iwlwifi" \
+      INSTALL_MOD_PATH="$TMPDIR/stage" INSTALL_MOD_DIR=updates \
+      modules_install
+    install -Dm644 -t "$out/lib/modules/${kernel.modDirVersion}/updates" \
+      "$TMPDIR/stage/lib/modules/${kernel.modDirVersion}/updates/mvm/"iwlmvm.ko*
     runHook postInstall
   '';
 

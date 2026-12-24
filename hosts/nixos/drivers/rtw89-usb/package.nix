@@ -37,7 +37,9 @@ stdenv.mkDerivation {
     runHook preInstall
     test "$(modinfo -F vermagic rtw89_8852cu_git.ko | cut -d ' ' -f 1)" = '${kernel.modDirVersion}'
     modinfo -F alias rtw89_8852cu_git.ko | grep -q 'v0BDApC832'
-    install -Dm644 -t "$out/lib/modules/${kernel.modDirVersion}/updates/rtw89" *.ko
+    # modules_install also writes the .ko.cer files NixOS 26.11 requires.
+    make $makeFlags M="$PWD" INSTALL_MOD_PATH="$out" \
+      INSTALL_MOD_DIR=updates/rtw89 modules_install
     runHook postInstall
   '';
 

@@ -71,7 +71,12 @@ in
 
     # ── 影音與創作 ──
     pkgs-unstable.spotify
-    blender
+    # 預設的 blender 沒有 Cycles 的 GPU 核心檔；開啟後 CUDA 與 OptiX 才能算圖。
+    # 沒有現成快取，更新時會在本機編譯，因此只編 RTX 4070 的架構。
+    (blender.override {
+      cudaSupport = true;
+      cudaArches = [ "sm_89" ];
+    })
     blockbench
     aseprite
     handbrake

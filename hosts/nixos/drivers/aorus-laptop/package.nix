@@ -2,6 +2,7 @@
 , stdenv
 , fetchFromGitHub
 , kernel
+, kernelModuleMakeFlags
 }:
 
 stdenv.mkDerivation rec {
@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
-  makeFlags = [
+  makeFlags = kernelModuleMakeFlags ++ [
     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
   ];
 
@@ -30,8 +31,10 @@ stdenv.mkDerivation rec {
 
   installPhase = ''
     runHook preInstall
-    install -D aorus-laptop.ko \
-      $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/platform/x86/aorus-laptop.ko
+    # modules_install 會一併產生 NixOS 26.11 要求的 .ko.cer
+    make $makeFlags -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build \
+      M="$PWD" INSTALL_MOD_PATH="$out" \
+      INSTALL_MOD_DIR=kernel/drivers/platform/x86 modules_install
     runHook postInstall
   '';
 
