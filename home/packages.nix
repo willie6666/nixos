@@ -22,6 +22,7 @@ in
     llm-agents.claude-desktop
     llm-agents.chatgpt
     llm-agents.opencode-desktop
+    llm-agents.antigravity-hub
     pkgs-unstable.opencode
     pkgs-unstable.codex
     pkgs-unstable.cursor-cli
@@ -67,7 +68,7 @@ in
     # ── 遠端與輸入分享 ──
     pkgs-unstable.rustdesk-flutter
     remmina
-    pkgs-unstable.lan-mouse
+    pkgs-unstable.deskflow
 
     # ── 影音與創作 ──
     pkgs-unstable.spotify

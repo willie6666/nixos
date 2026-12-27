@@ -16,6 +16,14 @@
       "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
       "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
     };
+
+    # 螢幕分享與截圖由 xdg-desktop-portal-umbriel 處理，選檔視窗沿用 KDE
+    config.umbriel = {
+      default = [ "umbriel" "gtk" ];
+
+      "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
+      "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+    };
   };
 
   # Fix for Dolphin Menu

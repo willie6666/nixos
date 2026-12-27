@@ -15,6 +15,8 @@
     enable = true;
 
     settings = {
+      session.default = "Umbriel";
+
       cursor = {
         theme = "Bibata-Modern-Ice";
         size = 24;
@@ -23,6 +25,11 @@
     };
   };
 
+  # Umbriel 用官方 flake 的模組（在 flake.nix 匯入），設定檔在 ~/.config/umbriel。
+  programs.umbriel.enable = true;
+  services.displayManager.defaultSession = "umbriel";
+
+  # 保留 niri 當備用 session，可在登入畫面選擇。
   programs.niri.enable = true;
   programs.dconf.enable = true;
   services.flatpak.enable = true;

@@ -7,6 +7,8 @@
     enable = true;
     checkReversePath = false;
     trustedInterfaces = [ "virbr0" ];
+    allowedTCPPorts = [ 24800 ];
+    allowedUDPPorts = [ 24800 ];
   };
 
   services.avahi = {

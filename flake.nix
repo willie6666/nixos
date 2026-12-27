@@ -19,6 +19,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # cachix 分支只含已有二進位快取的 commit；不要設 nixpkgs.follows，否則快取會失效
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
+
     claude-code.url = "github:sadjow/claude-code-nix";
 
     antigravity-nix = {
@@ -69,6 +72,7 @@
 
           inputs.nix-index-database.nixosModules.default
           inputs.noctalia-greeter.nixosModules.default
+          inputs.umbriel.nixosModules.default
 
           home-manager.nixosModules.home-manager
 
