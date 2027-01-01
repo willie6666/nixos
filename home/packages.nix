@@ -3,6 +3,16 @@
 let
   system = pkgs.stdenv.hostPlatform.system;
   llm-agents = inputs.llm-agents.packages.${system};
+
+  # 設定需與 cache.nixos-cuda.org 的建置方式一致，才能用到它的快取。
+  pkgs-cuda = import inputs.nixpkgs {
+    inherit system;
+
+    config = {
+      allowUnfree = true;
+      cudaSupport = true;
+    };
+  };
 in
 {
   home.packages = with pkgs; [
@@ -72,12 +82,9 @@ in
 
     # ── 影音與創作 ──
     pkgs-unstable.spotify
-    # 預設的 blender 沒有 Cycles 的 GPU 核心檔；開啟後 CUDA 與 OptiX 才能算圖。
-    # 沒有現成快取，更新時會在本機編譯，因此只編 RTX 4070 的架構。
-    (blender.override {
-      cudaSupport = true;
-      cudaArches = [ "sm_89" ];
-    })
+    # 含 CUDA／OptiX 核心檔的版本，直接從 cache.nixos-cuda.org 下載。
+    # 不要再加 override，否則 hash 對不上快取，會變成在本機編譯。
+    pkgs-cuda.blender
     blockbench
     aseprite
     handbrake
